@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS-OS</title>
+  <link rel="stylesheet" href="styles/desktop.css" />
+  <link rel="stylesheet" href="styles/windows.css" />
+  <link rel="stylesheet" href="styles/apps.css" />
+</head>
+<body>
+
+  <!-- Desktop Area -->
+  <div id="desktop">
+
+    <!-- Desktop Icons -->
+    <div id="desktop-icons">
+      <div class="desktop-icon" data-app="notes">
+        <div class="icon-img">📝</div>
+        <span>Notes</span>
+      </div>
+      <div class="desktop-icon" data-app="tasks">
+        <div class="icon-img">✅</div>
+        <span>Tasks</span>
+      </div>
+      <div class="desktop-icon" data-app="calendar">
+        <div class="icon-img">📅</div>
+        <span>Calendar</span>
+      </div>
+      <div class="desktop-icon" data-app="terminal">
+        <div class="icon-img">💻</div>
+        <span>Terminal</span>
+      </div>
+      <div class="desktop-icon" data-app="fileexplorer">
+        <div class="icon-img">📁</div>
+        <span>Files</span>
+      </div>
+      <div class="desktop-icon" data-app="settings">
+        <div class="icon-img">⚙️</div>
+        <span>Settings</span>
+      </div>
+    </div>
+
+    <!-- Window Container — all windows render here -->
+    <div id="window-container"></div>
+
+    <!-- Command Palette Overlay -->
+    <div id="command-palette-overlay" class="hidden">
+      <div id="command-palette">
+        <input type="text" id="command-input" placeholder="Type a command or search..." autocomplete="off" />
+        <ul id="command-results"></ul>
+      </div>
+    </div>
+
+    <!-- Global Search Overlay -->
+    <div id="search-overlay" class="hidden">
+      <div id="search-box">
+        <input type="text" id="search-input" placeholder="Search notes, tasks, files..." autocomplete="off" />
+        <ul id="search-results"></ul>
+      </div>
+    </div>
+
+    <!-- Notification Center -->
+    <div id="notification-container"></div>
+
+  </div><!-- /#desktop -->
+
+  <!-- Taskbar -->
+  <div id="taskbar">
+    <div id="taskbar-left">
+      <button id="start-btn" title="Command Palette (Ctrl+P)">⊞ JS-OS</button>
+    </div>
+    <div id="taskbar-center">
+      <div id="taskbar-clock"></div>
+    </div>
+    <div id="taskbar-right">
+      <button id="search-btn" title="Search (Ctrl+F)">🔍</button>
+      <button id="theme-btn" title="Toggle Theme">🌙</button>
+      <button id="notif-btn" title="Notifications">🔔</button>
+      <span id="notif-badge" class="hidden">0</span>
+    </div>
+  </div>
+
+  <!-- ─── Core ─── -->
+  <script src="utils/polyfills.js"></script>
+  <script src="utils/debounce.js"></script>
+  <script src="utils/throttle.js"></script>
+  <script src="storage/localDB.js"></script>
+  <script src="core/eventBus.js"></script>
+  <script src="core/windowManager.js"></script>
+  <script src="core/notificationCenter.js"></script>
+  <script src="core/commandPalette.js"></script>
+  <script src="core/globalSearch.js"></script>
+  <script src="core/themeEngine.js"></script>
+  <script src="core/pluginManager.js"></script>
+
+  <!-- ─── Apps ─── -->
+  <script src="apps/notes/notes.js"></script>
+  <script src="apps/tasks/tasks.js"></script>
+  <script src="apps/calendar/calendar.js"></script>
+  <script src="apps/terminal/terminal.js"></script>
+  <script src="apps/fileexplorer/fileexplorer.js"></script>
+
+  <!-- ─── Plugins (loaded last) ─── -->
+  <script src="plugins/weatherPlugin.js"></script>
+
+  <!-- ─── Boot ─── -->
+  <script src="core/boot.js"></script>
+
+</body>
+</html>

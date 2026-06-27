@@ -1,0 +1,142 @@
+/* =============================================
+   WINDOW BASE
+   ============================================= */
+.window {
+  position: absolute;
+  background: var(--bg-window);
+  color: var(--text-dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-dark);
+  min-width: 300px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow var(--transition);
+  animation: fadeIn 0.18s ease;
+}
+
+.window:focus-within,
+.window.focused {
+  box-shadow: 0 12px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(79,195,247,0.3);
+}
+
+.window.minimized {
+  display: none;
+}
+
+.window.maximized {
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+}
+
+/* =============================================
+   TITLEBAR
+   ============================================= */
+.window-titlebar {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  height: var(--titlebar-h);
+  background: var(--bg-titlebar);
+  cursor: grab;
+  gap: 8px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.window-titlebar:active {
+  cursor: grabbing;
+}
+
+.window-controls {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.win-btn {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+  transition: filter var(--transition);
+  padding: 0;
+}
+
+.win-btn:hover { filter: brightness(1.2); font-size: 9px; }
+
+.win-btn.close    { background: #ff5f57; color: #7a0000; }
+.win-btn.minimize { background: #febc2e; color: #7a4200; }
+.win-btn.maximize { background: #28c840; color: #006400; }
+
+.window-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.window-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   WINDOW BODY
+   ============================================= */
+.window-body {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  background: var(--bg-window);
+}
+
+/* =============================================
+   RESIZE HANDLES
+   ============================================= */
+.resize-handle {
+  position: absolute;
+  z-index: 10;
+}
+
+.resize-handle.se {
+  bottom: 0; right: 0;
+  width: 16px; height: 16px;
+  cursor: se-resize;
+}
+
+.resize-handle.se::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; right: 4px;
+  width: 8px; height: 8px;
+  border-right: 2px solid rgba(0,0,0,0.2);
+  border-bottom: 2px solid rgba(0,0,0,0.2);
+}
+
+.resize-handle.e {
+  top: 4px; right: 0; bottom: 4px;
+  width: 6px;
+  cursor: e-resize;
+}
+
+.resize-handle.s {
+  left: 4px; right: 4px; bottom: 0;
+  height: 6px;
+  cursor: s-resize;
+}
